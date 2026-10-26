@@ -26,5 +26,4 @@ Smart Elevator system - University Project
 ## 🛠️ Τεχνολογίες & Μεθοδολογία
 * **Γλώσσα Προγραμματισμού:** Java
 * **Επικοινωνία:** REST APIs (HTTP / JSON)
-* **Μεθοδολογία Ανάπτυξης:** Agile / Scrum (με χρήση Sprints και Kanban boards)
-* **Έλεγχος Έκδοσης:** Git & GitHub (χρήση Feature Branches και Pull Requests)
+* **Μεθοδολογία Ανάπτυξης:** ....
