@@ -1,0 +1,6 @@
+gr\smartelevators\service\ElevatorInfoService.class
+gr\smartelevators\App.class
+gr\smartelevators\model\UserRequest.class
+gr\smartelevators\controller\UserController.class
+gr\smartelevators\model\ElevatorInfo.class
+gr\smartelevators\userinterface\userinterface.class
