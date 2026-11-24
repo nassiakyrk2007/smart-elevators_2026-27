@@ -1,8 +1,5 @@
-
 package evaluation;
-
 public class ScenarioResults {
-
     private String scenarioName;
     private int totalRequests;
     private int validRequests;
