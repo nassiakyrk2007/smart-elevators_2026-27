@@ -21,7 +21,7 @@ java {
 }
 
 application {
-    mainClass = 'gr.aueb.dmst.dds.evaluation.EvaluationMain'
+   mainClass = 'evaluation.EvaluationMain'
 }
 
 tasks.named('test') {

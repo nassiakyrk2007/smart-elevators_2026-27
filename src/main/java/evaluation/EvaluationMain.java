@@ -1,4 +1,4 @@
-package gr.aueb.dmst.dds.evaluation;
+package evaluation;
 
 public class EvaluationMain {
 
