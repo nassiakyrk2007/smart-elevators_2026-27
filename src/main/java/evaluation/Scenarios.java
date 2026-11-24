@@ -55,7 +55,6 @@ scenarios.add(new Scenario(
     requests4
 ));
 
-// Scenario 5: Lowest to highest floor
 List<VirtualRequest> requests5 = new ArrayList<>();
 requests5.add(new VirtualRequest(0, 199));
 
