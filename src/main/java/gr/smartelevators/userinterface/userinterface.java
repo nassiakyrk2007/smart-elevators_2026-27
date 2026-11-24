@@ -2,9 +2,9 @@ package gr.smartelevators.userinterface;
 
 import java.util.Scanner;
 import gr.smartelevators.controller.UserController;
-import gr.smartelevators.model.UserRequest;
+import gr.smartelevators.model.FloorRequest;
 import gr.smartelevators.service.ElevatorInfoService;
-import gr.smartelevators.model.ElevatorInfo;
+import gr.smartelevators.model.ElevatorStatus;
 import java.util.List;
 import gr.smartelevators.model.RequestHistory;;
 
@@ -33,18 +33,18 @@ public class userinterface {
 
             if (choice == 1) {
 
-                int currentFloor = readFloor(scanner, "Enter your current floor (0-10) ");
-                int destinationFloor = readFloor(scanner, "Enter your destination floor (0-10) ");
+                int fromFloor = readFloor(scanner, "Enter your current floor (0-10) ");
+                int toFloor = readFloor(scanner, "Enter your destination floor (0-10) ");
 
                 try {
-                    UserRequest request = controller.createRequest(
-                            currentFloor, destinationFloor);
+                    FloorRequest request = controller.createRequest(
+                            fromFloor, toFloor);
                     System.out.println("\n==================================");
                     System.out.println("         REQUEST SUMMARY");
                     System.out.println("==================================== ");
                    
-                    System.out.println("Current floor " + request.getCurrentFloor());
-                    System.out.println("Destination floor " + request.getDestinationFloor());
+                    System.out.println("Current floor " + request.getfromFloor());
+                    System.out.println("Destination floor " + request.gettoFloor());
                    
                    int confirmation = 0; 
                    while (confirmation !=1 && confirmation != 2) {
@@ -71,13 +71,13 @@ public class userinterface {
                 running = false;
                 System.out.println("Thank you for using smart elevators");
             } else if (choice == 3) {
-                List<ElevatorInfo> elevetors = elevatorService.getElevators();
+                List<ElevatorStatus> elevetors = elevatorService.getElevators();
                 System.out.println("\n elevator information:    ");
-                for (ElevatorInfo elevator : elevetors) {
+                for (ElevatorStatus elevator : elevetors) {
                     System.out.println(
-                            "Elevator " + elevator.getElevatorId()
-                                    + " | Floor " + elevator.getCurrentFloor()
-                                    + " | Status " + elevator.getStatus());
+                            "Elevator " + elevator.getElevatorID()
+                                    + " | Floor " + elevator.getfromFloor()
+                                    + " | Status " + elevator.getdoorStatus());
                 }
 
             } else if (choice == 4) {
@@ -88,9 +88,9 @@ public class userinterface {
                     System.out.println("No requests found");
                 } else {
                   
-                    for (UserRequest request : history.getRequests()) {
-                        System.out.println("Starting floor: " + request.getCurrentFloor());
-                        System.out.println("Destination floor: " + request.getDestinationFloor());
+                    for (FloorRequest request : history.getRequests()) {
+                        System.out.println("Starting floor: " + request.getfromFloor());
+                        System.out.println("Destination floor: " + request.gettoFloor());
                         System.out.println("Status: Confirmed");
                         System.out.println("--------------------------");
                     }

@@ -3,4 +3,5 @@ gr\smartelevators\App.class
 gr\smartelevators\model\UserRequest.class
 gr\smartelevators\controller\UserController.class
 gr\smartelevators\model\ElevatorInfo.class
+gr\smartelevators\model\RequestHistory.class
 gr\smartelevators\userinterface\userinterface.class

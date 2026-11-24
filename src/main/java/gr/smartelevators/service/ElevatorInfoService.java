@@ -2,16 +2,16 @@ package gr.smartelevators.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import gr.smartelevators.model.ElevatorInfo;
+import gr.smartelevators.model.ElevatorStatus;
 
 public class ElevatorInfoService {
-    public List<ElevatorInfo> getElevators() {
-        List<ElevatorInfo> elevators = new ArrayList<>();
-        elevators.add(new ElevatorInfo(1, 0, "available"));
-        elevators.add(new ElevatorInfo(2, 0, "available"));
-        elevators.add(new ElevatorInfo(3, 0, "available"));
-        elevators.add(new ElevatorInfo(4, 0, "available"));
-        elevators.add(new ElevatorInfo(5, 0, "available"));
+    public List<ElevatorStatus> getElevators() {
+        List<ElevatorStatus> elevators = new ArrayList<>();
+        elevators.add(new ElevatorStatus("1", 0, "available"));
+        elevators.add(new ElevatorStatus("2", 0, "available"));
+        elevators.add(new ElevatorStatus("3", 0, "available"));
+        elevators.add(new ElevatorStatus("4", 0, "available"));
+        elevators.add(new ElevatorStatus("5", 0, "available"));
         return elevators;
 
     }

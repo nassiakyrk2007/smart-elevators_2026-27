@@ -3,15 +3,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RequestHistory {
-    private List<UserRequest> requests;
+    private List<FloorRequest> requests;
 
     public RequestHistory() {
         requests = new ArrayList<>();
     }
-    public void addRequest(UserRequest request) {
+    public void addRequest(FloorRequest request) {
         requests.add(request);
     }
-    public List<UserRequest> getRequests() {
+    public List<FloorRequest> getRequests() {
         return requests;
     }
     public boolean isEmpty() {
