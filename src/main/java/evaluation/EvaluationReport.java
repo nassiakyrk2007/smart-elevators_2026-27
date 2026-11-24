@@ -1,10 +1,6 @@
-
 package evaluation;
-
 public class EvaluationReport {
-
     public void display(ScenarioResults results) {
-
         System.out.println();
         System.out.println("========== EVALUATION REPORT ==========");
 
