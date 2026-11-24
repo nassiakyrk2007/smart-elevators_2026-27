@@ -1,8 +1,12 @@
-# Ignore Gradle project-specific cache directory
-.gradle
 
-# Ignore Gradle build output directory
-build
+# Maven build output
+target/
 
-# Ignore Kotlin plugin data
-.kotlin
+# IDE files
+.idea/
+.vscode/
+
+# Eclipse files
+.classpath
+.project
+.settings/
