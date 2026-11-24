@@ -1,3 +1,4 @@
+package common;
 public class System_command {
     private int starting_floor;
     private int ending_floor;
