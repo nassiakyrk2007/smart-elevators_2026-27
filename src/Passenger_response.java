@@ -1,3 +1,4 @@
+package common;
 public class Passenger_response {
     private String elevator_name;
     private int wait_duration;
