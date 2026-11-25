@@ -1,4 +1,4 @@
-package main.java.elevator;
+package elevator;
 
 import common.Main_system;
 
