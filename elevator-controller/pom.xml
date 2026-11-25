@@ -5,22 +5,48 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>ΒΑΛΕ_ΤΟ_GROUPID_ΤΟΥ_PARENT</groupId>
-        <artifactId>ΒΑΛΕ_ΤΟ_ARTIFACTID_ΤΟΥ_PARENT</artifactId>
-        <version>ΒΑΛΕ_ΤΟ_VERSION_ΤΟΥ_PARENT</version>
+        <groupId>gr.smartelevators</groupId>
+        <artifactId>smart-elevators</artifactId>
+        <version>1.0</version>
     </parent>
 
     <artifactId>elevator-controller</artifactId>
+
     <dependencies>
-    <dependency>
-        <groupId>com.google.code.gson</groupId>
-        <artifactId>gson</artifactId>
-        <version>2.10.1</version>
-    </dependency>
-    <dependency>
-        <groupId>${project.groupId}</groupId>
-        <artifactId>common</artifactId>
-        <version>${project.version}</version>
-    </dependency>
-</dependencies>
+        <dependency>
+            <groupId>gr.smartelevators</groupId>
+            <artifactId>common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>elevator.ElevatorMain</mainClass>
+                                </transformer>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>
