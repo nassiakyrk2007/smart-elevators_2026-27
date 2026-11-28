@@ -1,0 +1,15 @@
+# Diff Details
+
+Date : 2026-11-24 23:06:36
+
+Directory c:\\Users\\user\\OneDrive - aueb.gr\\programming2\\smart-elevators_2026-27
+
+Total : 0 files,  0 codes, 0 comments, 0 blanks, all 0 lines
+
+[Summary](results.md) / [Details](details.md) / [Diff Summary](diff.md) / Diff Details
+
+## Files
+| filename | language | code | comment | blank | total |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+
+[Summary](results.md) / [Details](details.md) / [Diff Summary](diff.md) / Diff Details

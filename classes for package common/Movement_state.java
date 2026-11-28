@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 public class Movement_state {
-    private string elevator_name;
+    private String elevator_name;
     private int current_floor;
     private Direction_state direction;
     private boolean doors_status;
@@ -9,7 +9,7 @@ public class Movement_state {
     public Movement_state(){
         this.stopsToEnd = new ArrayList<>();
     }
-    public Movement_state (string elevator_name, int current_floor, Direction_state direction, boolean doors_status, List<Integer> stopsToEnd){
+    public Movement_state (String elevator_name, int current_floor, Direction_state direction, boolean doors_status, List<Integer> stopsToEnd){
         this.elevator_name = elevator_name;
         this.current_floor = current_floor;
         this.direction = direction;
@@ -20,10 +20,10 @@ public class Movement_state {
             this.stopsToEnd = new ArrayList<>();
         }
     }
-    public string getElevator_name(){
+    public String getElevator_name(){
         return elevator_name;
     }
-    public void setElevator_name(string elevator_name){
+    public void setElevator_name(String elevator_name){
         this.elevator_name = elevator_name;
     }
     public int getCurrent_floor(){
@@ -55,7 +55,7 @@ public class Movement_state {
         }
     }
     @Override 
-    public string toString(){
+    public String toString(){
         return "Elevator" + elevator_name + "is currently on floor" + current_floor + ", will be moving" + direction + ". The doors are now" + doors_status + "and the elevator will stop on the following floors" + stopsToEnd + ".";
     }
 }

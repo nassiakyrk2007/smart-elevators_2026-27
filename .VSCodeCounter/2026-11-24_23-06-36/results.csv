@@ -1,0 +1,22 @@
+"filename", "language", "Java", "Markdown", "comment", "blank", "total"
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\BuildingManager.java", "Java", 33, 0, 0, 10, 43
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\CentralApiServer.java", "Java", 71, 0, 0, 15, 86
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\CentralMain.java", "Java", 31, 0, 0, 6, 37
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\ElevatorClient.java", "Java", 25, 0, 0, 6, 31
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\DispatchStrategy.java", "Java", 7, 0, 0, 1, 8
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\NearestStrategy.java", "Java", 25, 0, 0, 5, 30
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\README.md", "Markdown", 0, 25, 0, 11, 36
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\SmartStrategy.java", "Java", 44, 0, 0, 11, 55
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Direction_state.java", "Java", 6, 0, 0, 0, 6
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Elevator_status.java", "Java", 6, 0, 0, 0, 6
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Main_system.java", "Java", 53, 0, 0, 0, 53
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Movement_state.java", "Java", 61, 0, 0, 0, 61
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Passenger_communication.java", "Java", 33, 0, 0, 0, 33
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Passenger_response.java", "Java", 25, 0, 0, 0, 25
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Status_of_importance.java", "Java", 41, 0, 0, 0, 41
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\System_command.java", "Java", 25, 0, 0, 0, 25
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\ElevatorCommand.java", "Java", 2, 0, 1, 1, 4
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\ElevatorStatus.java", "Java", 2, 0, 1, 1, 4
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\FloorRequest.java", "Java", 2, 0, 1, 1, 4
+"c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\FloorResponse.java", "Java", 2, 0, 1, 1, 4
+"Total", "-", 494, 25, 4, 69, 592

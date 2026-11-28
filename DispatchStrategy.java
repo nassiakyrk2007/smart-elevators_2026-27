@@ -1,7 +1,7 @@
 package central;
-import common.ElevatorStatus;
-import common.FloorRequest;
+import common.MovementState;
+import common.Passenger_Communication;
 import java.util.List;
 public interface DispatchStrategy {
-   String selectElevator(List<ElevatorStatus> elevators, FloorRequest request);
+   String selectElevator(List<MovementState> elevators, Passenger_Communication request);
 }

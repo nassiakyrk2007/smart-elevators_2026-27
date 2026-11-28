@@ -1,6 +1,6 @@
 package central;
-import common.ElevatorStatus;
-import common.FloorRequest;
+import common.MovementState;
+import common.Passenger_Communication;
 import java.util.List;
 
 public class SmartStrategy implements DispatchStrategy {
@@ -9,15 +9,15 @@ public class SmartStrategy implements DispatchStrategy {
     private static final double WRONG_WAY_PENALTY = 10.0; 
 
     @Override
-    public String selectElevator(List<ElevatorStatus> elevators, FloorRequest request) {
+    public String selectElevator(List<MovementState> elevators, Passenger_Communication request) {
         if (elevators == null || elevators.isEmpty() || request == null) {
             return null;
         }
 
-        ElevatorStatus best = null;
+        MovementState best = null;
         double bestScore = Double.MAX_VALUE;
 
-        for (ElevatorStatus elevator : elevators) {
+        for (MovementState elevator : elevators) {
             if (elevator == null) continue;
 
             double score = calculateScore(elevator, request);
@@ -26,20 +26,20 @@ public class SmartStrategy implements DispatchStrategy {
                 best = elevator;
             }
         }
-        return best != null ? best.getElevatorId() : null;
+        return best != null ? best.getElevator_name() : null;
     }
 
-    private double calculateScore(ElevatorStatus elevator, FloorRequest request) {
+    private double calculateScore(MovementState elevator, Passenger_Communication request) {
         int currentFloor = elevator.getCurrentFloor();
         int pickupFloor = request.getCurrentFloor();
         int destinationFloor = request.getDestinationFloor();
 
         double score = Math.abs(currentFloor - pickupFloor);
-        score += STOP_PENALTY * elevator.getPendingStops();
+        score += STOP_PENALTY * elevator.getStopsToEnd().size();
         String requestDir = destinationFloor > pickupFloor ? "UP" : "DOWN";
         String elevDir = String.valueOf(elevator.getDirection()); 
 
-        if (!"IDLE".equals(elevDir)) {
+        if (!Direction_state.IMMOBILE.equals(elevDir)) {
             boolean approaching =
                 ("UP".equals(elevDir) && currentFloor <= pickupFloor) ||
                 ("DOWN".equals(elevDir) && currentFloor >= pickupFloor);

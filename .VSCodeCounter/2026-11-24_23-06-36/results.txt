@@ -1,0 +1,55 @@
+Date : 2026-11-24 23:06:36
+Directory : c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27
+Total : 20 files,  519 codes, 4 comments, 69 blanks, all 592 lines
+
+Languages
++----------+------------+------------+------------+------------+------------+
+| language | files      | code       | comment    | blank      | total      |
++----------+------------+------------+------------+------------+------------+
+| Java     |         19 |        494 |          4 |         58 |        556 |
+| Markdown |          1 |         25 |          0 |         11 |         36 |
++----------+------------+------------+------------+------------+------------+
+
+Directories
++-------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                                          | files      | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                                             |         20 |        519 |          4 |         69 |        592 |
+| . (Files)                                                                                                                     |          4 |        101 |          0 |         28 |        129 |
+| .idea                                                                                                                         |          4 |        160 |          0 |         37 |        197 |
+| .idea\src                                                                                                                     |          4 |        160 |          0 |         37 |        197 |
+| .idea\src\central                                                                                                             |          4 |        160 |          0 |         37 |        197 |
+| classes for package common                                                                                                    |          8 |        250 |          0 |          0 |        250 |
+| common                                                                                                                        |          4 |          8 |          4 |          4 |         16 |
+| common\src                                                                                                                    |          4 |          8 |          4 |          4 |         16 |
+| common\src\main                                                                                                               |          4 |          8 |          4 |          4 |         16 |
+| common\src\main\java                                                                                                          |          4 |          8 |          4 |          4 |         16 |
+| common\src\main\java\common                                                                                                   |          4 |          8 |          4 |          4 |         16 |
++-------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-------------------------------------------------------------------------------------------------------------------------------+----------+------------+------------+------------+------------+
+| filename                                                                                                                      | language | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------------------------------------------------------+----------+------------+------------+------------+------------+
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\BuildingManager.java                  | Java     |         33 |          0 |         10 |         43 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\CentralApiServer.java                 | Java     |         71 |          0 |         15 |         86 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\CentralMain.java                      | Java     |         31 |          0 |          6 |         37 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\.idea\src\central\ElevatorClient.java                   | Java     |         25 |          0 |          6 |         31 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\DispatchStrategy.java                                   | Java     |          7 |          0 |          1 |          8 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\NearestStrategy.java                                    | Java     |         25 |          0 |          5 |         30 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\README.md                                               | Markdown |         25 |          0 |         11 |         36 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\SmartStrategy.java                                      | Java     |         44 |          0 |         11 |         55 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Direction_state.java         | Java     |          6 |          0 |          0 |          6 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Elevator_status.java         | Java     |          6 |          0 |          0 |          6 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Main_system.java             | Java     |         53 |          0 |          0 |         53 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Movement_state.java          | Java     |         61 |          0 |          0 |         61 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Passenger_communication.java | Java     |         33 |          0 |          0 |         33 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Passenger_response.java      | Java     |         25 |          0 |          0 |         25 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\Status_of_importance.java    | Java     |         41 |          0 |          0 |         41 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\classes for package common\System_command.java          | Java     |         25 |          0 |          0 |         25 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\ElevatorCommand.java        | Java     |          2 |          1 |          1 |          4 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\ElevatorStatus.java         | Java     |          2 |          1 |          1 |          4 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\FloorRequest.java           | Java     |          2 |          1 |          1 |          4 |
+| c:\Users\user\OneDrive - aueb.gr\programming2\smart-elevators_2026-27\common\src\main\java\common\FloorResponse.java          | Java     |          2 |          1 |          1 |          4 |
+| Total                                                                                                                         |          |        519 |          4 |         69 |        592 |
++-------------------------------------------------------------------------------------------------------------------------------+----------+------------+------------+------------+------------+

@@ -1,18 +1,18 @@
 package central;
-import common.ElevatorStatus;
-import common.FloorRequest;
+import common.MovementState;
+import common.Passenger_Communication;
 import java.util.List;
 public class NearestStrategy implements DispatchStrategy {
     @Override
-    public String selectElevator(List<ElevatorStatus> elevators, FloorRequest request) {
+    public String selectElevator(List<MovementState> elevators, Passenger_Communication request) {
         if (elevators == null || elevators.isEmpty() || request == null) {
             return null;
         }
         int pickupFloor = request.getCurrentFloor();
-        ElevatorStatus best = null;
+        MovementState best = null;
         int minDistance = Integer.MAX_VALUE;
 
-        for (ElevatorStatus elevator : elevators) {
+        for (MovementState elevator : elevators) {
             if (elevator == null) {
                 continue;
             }
@@ -24,6 +24,7 @@ public class NearestStrategy implements DispatchStrategy {
             }
         }
 
-        return best != null ? best.getElevatorId() : null;
+        return best != null ? best.getElevator_name() : null;
     }
+}
 
