@@ -55,7 +55,7 @@ public class Movement_state {
             this.stopsToEnd = new ArrayList<>();
         }
     }
-    @Override
+    @Override 
     public String toString(){
         return "Elevator" + elevator_name + "is currently on floor" + current_floor + ", will be moving" + direction + ". The doors are now" + doors_status + "and the elevator will stop on the following floors" + stopsToEnd + ".";
     }
