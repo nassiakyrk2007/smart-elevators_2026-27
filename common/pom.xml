@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://apache.org"
+        xmlns:xsi="http://w3.org"
+        xsi:schemaLocation="http://apache.org http://apache.org">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>gr.smartelevators</groupId>
+        <artifactId>smart-elevators</artifactId>
+        <version>1.0</version>
+    </parent>
+    <artifactId>common</artifactId>
+</project>

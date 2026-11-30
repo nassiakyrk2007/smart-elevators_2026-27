@@ -6,10 +6,10 @@ public class Main_system{
     private int door_duration;
     public Main_system(){}
     public Main_system(int all_floors, int all_elevators, int speed, int door_duration){
-        this.all_floors = all_floors;
-        this.all_elevators = all_elevators;
-        this.speed = speed;
-        this.door_duration = door_duration;
+        setAll_floors(all_floors);
+        setAll_elevators(all_elevators);
+        setSpeed(speed);
+        setDoor_duration(door_duration);
     }
     public int getAll_floors(){
         return all_floors;
