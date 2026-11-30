@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpServer;
 import common.Passenger_response;
 import common.Passenger_communication;
-import common.Elevator_status;
+import common.Movement_state;
 import java.io.OutputStream;
 import java.io.InputStreamReader;
 import java.io.IOException;
@@ -17,10 +17,12 @@ public class CentralApiServer {
     private final int port;
     private final ElevatorClient elevatorClient;
     private final Gson gson = new Gson();
+    private final DispatchStrategy dispatchStrategy;
 
-    public CentralApiServer(int port, BuildingManager buildingManager) {
+    public CentralApiServer(int port, BuildingManager buildingManager, DispatchStrategy dispatchStrategy) {
         this.port = port;
         this.buildingManager = buildingManager;
+        this.dispatchStrategy = dispatchStrategy;
         this.elevatorClient = new ElevatorClient();
     }
 
@@ -34,9 +36,9 @@ public class CentralApiServer {
                         Passenger_communication.class
                 );
 
-                String chosenElevatorId = "A";
+                String chosenElevatorId = dispatchStrategy.selectElevator(request, buildingManager.getAllStatuses());
                 String url = buildingManager.getElevatorUrls(chosenElevatorId);
-                elevatorClient.sendMoveCommand(url, request);
+                elevatorClient.sendMoveCommand(url, chosenElevatorId, request);
 
                 Passenger_response response = new Passenger_response(chosenElevatorId, 0);
                 String jsonResponse = gson.toJson(response);
@@ -52,20 +54,19 @@ public class CentralApiServer {
 
         server.createContext("/elevator/status", exchange -> {
             if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
-                Elevator_status status = gson.fromJson(
-                        new InputStreamReader(exchange.getRequestBody(), StandardCharsets.UTF_8),
-                        Elevator_status.class
-                );
+                InputStreamReader reader = new InputStreamReader(exchange.getRequestBody(), StandardCharsets.UTF_8);
+                Movement_state status = gson.fromJson(reader, Movement_state.class);
 
-                buildingManager.updateStatus("A", status);
-                String jsonResponse = "{\"status\":\"ok\"}";
+                if (status != null && status.getElevator_name() != null) {
+                    buildingManager.updateStatus(status.getElevator_name(), status);
+                }
 
-                byte[] bytes = jsonResponse.getBytes(StandardCharsets.UTF_8);
+                byte[] bytes = "{\"status\":\"ok\"}".getBytes(StandardCharsets.UTF_8);
                 exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
                 exchange.sendResponseHeaders(200, bytes.length);
-                OutputStream os = exchange.getResponseBody();
-                os.write(bytes);
-                os.close();
+                try (OutputStream os = exchange.getResponseBody() {
+                    os.write(bytes);
+                }
             }
         });
 
@@ -76,10 +77,12 @@ public class CentralApiServer {
                 byte[] bytes = jsonList.getBytes(StandardCharsets.UTF_8);
                 exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
                 exchange.sendResponseHeaders(200, bytes.length);
-                OutputStream os = exchange.getResponseBody();
-                os.write(bytes);
-                os.close();
+                try (OutputStream os = exchange.getResponseBody() {
+                    os.write(bytes);
+                }
             }
         });
+        server.start();
+        System.out.println("CentralApiServer τρέχει στη θύρα " + port);
     }
 }

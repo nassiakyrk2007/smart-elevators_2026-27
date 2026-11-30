@@ -21,6 +21,13 @@ public class CentralMain {
                         return;
                 }
 
+                DispatchStrategy strategy;
+                if (args.length >= 4 && args.equalsIgnoreCase("smart")) {
+                        strategy = new SmartStrategy();
+                } else {
+                        strategy = new NearestStrategy();
+                }
+
                 BuildingManager buildingManager = new BuildingManager(elevators, floors);
                 CentralApiServer server = new CentralApiServer(port, buildingManager);
                 server.start();
