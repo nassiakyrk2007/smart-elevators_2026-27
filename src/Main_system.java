@@ -1,3 +1,4 @@
+package common;
 public class Main_system{
     private int all_floors;
     private int all_elevators;

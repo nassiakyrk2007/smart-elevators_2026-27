@@ -1,3 +1,4 @@
+package common;
 public class Passenger_communication{
     private int current_floor;
     private int destination;

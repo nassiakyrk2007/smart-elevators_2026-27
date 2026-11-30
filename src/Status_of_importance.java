@@ -1,3 +1,4 @@
+package common;
 public class Status_of_importance {
     private String elevator_name;
     private int floor;
