@@ -42,7 +42,7 @@ public class Movement_state {
     public boolean openDoors(){
         return doors_status;
     }
-    public boolean setDoorsOpen(boolean doors_status){
+    public void setDoorsOpen(boolean doors_status){
         this.doors_status = doors_status;
     }
     public List<Integer> getStopsToEnd() {
