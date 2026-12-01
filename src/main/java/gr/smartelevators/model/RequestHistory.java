@@ -1,19 +1,24 @@
 package gr.smartelevators.model;
+
 import java.util.ArrayList;
 import java.util.List;
+import common.Passenger_communication;
 
 public class RequestHistory {
-    private List<FloorRequest> requests;
+    private List<Passenger_communication> requests;
 
     public RequestHistory() {
         requests = new ArrayList<>();
     }
-    public void addRequest(FloorRequest request) {
+
+    public void addRequest(Passenger_communication request) {
         requests.add(request);
     }
-    public List<FloorRequest> getRequests() {
+
+    public List<Passenger_communication> getRequests() {
         return requests;
     }
+
     public boolean isEmpty() {
         return requests.isEmpty();
     }
