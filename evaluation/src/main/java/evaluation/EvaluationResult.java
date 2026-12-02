@@ -9,5 +9,5 @@ public record EvaluationResult(
         long p95WaitTime,
         double averageTravelTime,
         double averageTotalTime,
-        Map<Character, Integer> requestsPerElevator) {
+        Map<String, Integer> requestsPerElevator) {
 }

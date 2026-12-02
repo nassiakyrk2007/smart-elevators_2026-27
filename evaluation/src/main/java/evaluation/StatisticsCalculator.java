@@ -24,7 +24,7 @@ public class StatisticsCalculator {
                 .map(TelemetryEvent::waitTime).sorted().toList();
         long p95Wait = percentile(sortedWaits, 95);
 
-        Map<Character, Integer> perElevator = new TreeMap<>();
+        Map<String, Integer> perElevator = new TreeMap<>();
         for (TelemetryEvent event : events) {
             perElevator.merge(event.elevatorId(), 1, Integer::sum);
         }

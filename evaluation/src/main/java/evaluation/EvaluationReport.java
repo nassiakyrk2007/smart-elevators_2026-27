@@ -6,6 +6,16 @@ import java.util.Map;
 
 public class EvaluationReport {
 
+    public void display(ScenarioResults results) {
+        System.out.println();
+        System.out.println("========== EVALUATION REPORT ==========");
+        System.out.println("Scenario: " + results.getScenarioName());
+        System.out.println("Total requests: " + results.getTotalRequests());
+        System.out.println("Valid requests: " + results.getValidRequests());
+        System.out.println("Invalid requests: " + results.getInvalidRequests());
+        System.out.println("=======================================");
+    }
+
     public void print(EvaluationResult result) {
         print(result, System.out);
     }
@@ -18,9 +28,11 @@ public class EvaluationReport {
         out.printf(Locale.ROOT, "95th pct wait time:   %d%n", result.p95WaitTime());
         out.printf(Locale.ROOT, "Average travel time:  %.2f%n", result.averageTravelTime());
         out.printf(Locale.ROOT, "Average total time:   %.2f%n", result.averageTotalTime());
+
         out.println("Requests per elevator:");
-        for (Map.Entry<Character, Integer> entry : result.requestsPerElevator().entrySet()) {
-            out.printf(Locale.ROOT, "  Elevator %c: %d%n", entry.getKey(), entry.getValue());
+
+        for (Map.Entry<String, Integer> entry : result.requestsPerElevator().entrySet()) {
+            out.printf(Locale.ROOT, "  Elevator %s: %d%n", entry.getKey(), entry.getValue());
         }
     }
 }

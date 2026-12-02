@@ -12,9 +12,9 @@ class StatisticsCalculatorTest {
 
     private List<TelemetryEvent> sampleEvents() {
         return List.of(
-                new TelemetryEvent("test", 1, 0, 5, 'A', 0, 10, 30),   // wait 10, travel 20
-                new TelemetryEvent("test", 2, 0, 8, 'A', 0, 20, 50),   // wait 20, travel 30
-                new TelemetryEvent("test", 3, 2, 6, 'B', 5, 35, 55));  // wait 30, travel 20
+                new TelemetryEvent("test", 1, 0, 5, "A", 0, 10, 30), // wait 10, travel 20
+                new TelemetryEvent("test", 2, 0, 8, "A", 0, 20, 50),   // wait 20, travel 30
+                new TelemetryEvent("test", 3, 2, 6, "B", 5, 35, 55));  // wait 30, travel 20
     }
 
     @Test
@@ -36,8 +36,8 @@ class StatisticsCalculatorTest {
     @Test
     void countsRequestsPerElevator() {
         EvaluationResult result = calculator.calculate(sampleEvents());
-        assertEquals(2, result.requestsPerElevator().get('A'));
-        assertEquals(1, result.requestsPerElevator().get('B'));
+        assertEquals(2, result.requestsPerElevator().get("A"));
+        assertEquals(1, result.requestsPerElevator().get("B"));
     }
 
     @Test

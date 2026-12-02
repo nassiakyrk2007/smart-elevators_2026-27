@@ -5,7 +5,7 @@ public record TelemetryEvent(
         int requestId,
         int originFloor,
         int destinationFloor,
-        char elevatorId,
+        String elevatorId,
         long requestTime,
         long pickupTime,
         long arrivalTime) {
