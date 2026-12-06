@@ -21,6 +21,12 @@ public class ElevatorState {
 
     private final List<int[]> pending = new ArrayList<>();
 
+    // προορισμοί επιβατών που έχουν ήδη επιβιβαστεί (ένα στοιχείο ανά επιβάτη, επιτρέπονται διπλότυπα)
+    private final List<Integer> onboard = new ArrayList<>();
+
+    /** Τι έγινε όταν ο ανελκυστήρας έφτασε σε όροφο στάσης: πόσοι επιβάτες μπήκαν και πόσοι βγήκαν. */
+    public record Arrival(int floor, int pickups, int dropoffs) {}
+
     public ElevatorState(String name, int floors) {
         this.name = name;
         this.floors = floors;
@@ -50,6 +56,7 @@ public class ElevatorState {
         }
         if (pickupFloor == currentFloor && doorsOpen) {
             stops.add(destinationFloor);
+            onboard.add(destinationFloor);
         } else {
             stops.add(pickupFloor);
             pending.add(new int[]{pickupFloor, destinationFloor});
@@ -64,22 +71,37 @@ public class ElevatorState {
         }
     }
 
-    public synchronized boolean arriveIfStop() {
+    /**
+     * Αν ο ανελκυστήρας βρίσκεται σε όροφο στάσης, τον αφαιρεί από τις στάσεις και επιστρέφει
+     * τι έγινε εκεί (παραλαβές/αποβιβάσεις). Αλλιώς επιστρέφει null.
+     */
+    public synchronized Arrival arriveIfStop() {
         if (!stops.remove(currentFloor)) {
-            return false;
+            return null;
         }
+        int dropoffs = 0;
+        Iterator<Integer> out = onboard.iterator();
+        while (out.hasNext()) {
+            if (out.next() == currentFloor) {
+                out.remove();
+                dropoffs++;
+            }
+        }
+        int pickups = 0;
         Iterator<int[]> it = pending.iterator();
         while (it.hasNext()) {
             int[] trip = it.next();
             if (trip[0] == currentFloor) {
                 stops.add(trip[1]);
+                onboard.add(trip[1]);
                 it.remove();
+                pickups++;
             }
         }
         if (stops.isEmpty()) {
             direction = Direction_state.IMMOBILE;
         }
-        return true;
+        return new Arrival(currentFloor, pickups, dropoffs);
     }
 
     public synchronized Direction_state chooseDirection() {
